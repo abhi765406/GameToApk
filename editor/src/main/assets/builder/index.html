@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>*{box-sizing:border-box}body{margin:0;padding:16px;background:#0f1218;color:#e6e9ef;font:16px system-ui,sans-serif;max-width:560px;margin:auto}
+h1{font-size:22px}.card{background:#171c26;border-radius:12px;padding:14px;margin:12px 0}
+button{width:100%;background:#2a6df4;color:#fff;border:0;border-radius:10px;padding:14px;font-size:16px;margin-top:8px}button.g{background:#2b3345}
+input{width:100%;background:#1b2130;color:#e6e9ef;border:1px solid #2d3548;border-radius:8px;padding:12px;font-size:16px;margin-top:4px}
+label{font-size:13px;color:#9aa4b5;display:block;margin-top:10px}#st{margin-top:10px;word-break:break-word}small{color:#9aa4b5;line-height:1.5;display:block}</style></head><body>
+<h1>🎮 Game to APK</h1>
+<div class="card"><b>1. Your game</b><button class="g" onclick="Native.pickGame()">Choose game (.zip or .html)</button><div id="pk" style="margin-top:8px"></div>
+<small>Zip your HTML5 game folder (must contain index.html). Works with Phaser, Godot Web, Construct, Unity WebGL (uncompressed), etc.</small></div>
+<div class="card"><b>2. App details</b><label>App name</label><input id="nm" value="My Game"><label>Package name</label><input id="pk2" value="com.mystudio.mygame" autocapitalize="none"></div>
+<div class="card"><b>3. Build</b><button onclick="go()">Build APK</button><button class="g" onclick="Native.install()">Install last build</button><div id="st"></div></div>
+<small>The APK is saved in Downloads. Use a different package name for each game, or the new one replaces the old. If a game has a different signature, uninstall the old app first.</small>
+<script>
+function go(){document.getElementById('st').textContent='';Native.build(document.getElementById('nm').value,document.getElementById('pk2').value.trim())}
+window.onNative=(ev,d)=>{const st=document.getElementById('st');
+ if(ev==='status')st.textContent=d;else if(ev==='error')st.textContent='❌ '+d;
+ else if(ev==='picked')document.getElementById('pk').textContent='✅ '+d.name+' — '+d.files+' files, '+(d.size/1048576).toFixed(1)+' MB';
+ else if(ev==='built')st.textContent='✅ '+d.name+' saved to '+d.path+' ('+(d.size/1048576).toFixed(1)+' MB). Tap Install.'}
+</script></body></html>
